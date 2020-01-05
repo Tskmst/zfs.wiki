@@ -1,0 +1,2 @@
+Original Documentations;
+* [Ubuntu 18.04 Root on ZFS](https://github.com/zfsonlinux/zfs/wiki/Ubuntu-18.04-Root-on-ZFS)
