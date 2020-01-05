@@ -1,3 +1,4 @@
+
 Original Documentation and all credit goes to:
 * [Ubuntu 18.04 Root on ZFS](https://github.com/zfsonlinux/zfs/wiki/Ubuntu-18.04-Root-on-ZFS)
 * [Installing Ubuntu on a ZFS root, with encryption and mirroring](https://saveriomiroddi.github.io/Installing-Ubuntu-on-a-ZFS-root-with-encryption-and-mirroring/)
@@ -26,20 +27,24 @@ if you see content, you are set and good to go.
 
 Set ubuntu user password to login through SSH:
 
-`passwd`
+```html
+passwd
+```
 
 Install OpenSSH Server:
 
-`sudo apt install --yes openssh-server`
+```
+sudo apt install --yes openssh-server
+```
 
 Hint: You can find your IP address with `ip addr show scope global | grep inet`. Then, from your main machine, connect with ssh ubuntu@IP.
 
 3.2 Setup and update the repositories:
 
-`sudo apt-add-repository universe`
-
-`sudo apt update`
-
+```
+sudo apt-add-repository universe
+sudo apt update
+```
 3.3 Become root:
 
 `sudo -i`
@@ -83,9 +88,32 @@ Run this for UEFI booting:
 
 `sgdisk     -n2:1M:+512M   -t2:EF00 /dev/disk/by-id/scsi-SATA_disk2`
 
-### Step 5. Create you rpool and bpool
+### Step 5. Create your ZFS bpool and rpool
 ***
+Create the boot pool:
 
+zpool create -o ashift=12 -d \
+     -o feature@async_destroy=enabled \
+     -o feature@bookmarks=enabled \
+    -o feature@embedded_data=enabled \
+    -o feature@empty_bpobj=enabled \
+    -o feature@enabled_txg=enabled \
+    -o feature@extensible_dataset=enabled \
+    -o feature@filesystem_limits=enabled \
+    -o feature@hole_birth=enabled \
+    -o feature@large_blocks=enabled \
+    -o feature@lz4_compress=enabled \
+    -o feature@spacemap_histogram=enabled \
+    -o feature@userobj_accounting=enabled \
+    -O acltype=posixacl -O canmount=off -O compression=lz4 -O devices=off \
+    -O normalization=formD -O relatime=on -O xattr=sa \
+    -O mountpoint=/ -R /mnt bpool ${DISK}-part3
 
+Create the root pool:
 
-`TEST`
+zpool create -o ashift=12 \
+      -O acltype=posixacl -O compression=lz4 \
+      -O dnodesize=auto -O normalization=formD -O relatime=on -O xattr=sa \
+      -O mountpoint=/ -R /mnt \
+      rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part4 /dev/disk/by-id/scsi-SATA_disk2-part4`
+
