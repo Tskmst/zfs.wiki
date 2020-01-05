@@ -3,5 +3,5 @@ Original Documentation.
 * [Installing Ubuntu on a ZFS root, with encryption and mirroring](https://saveriomiroddi.github.io/Installing-Ubuntu-on-a-ZFS-root-with-encryption-and-mirroring/)
 
 ### Step 1. Prepare The Install Environment
-***
+**
 
