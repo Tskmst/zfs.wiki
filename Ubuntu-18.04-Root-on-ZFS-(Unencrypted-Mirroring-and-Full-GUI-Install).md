@@ -1,4 +1,4 @@
-Original Documentation.
+Original Documentation and all credit goes to:
 * [Ubuntu 18.04 Root on ZFS](https://github.com/zfsonlinux/zfs/wiki/Ubuntu-18.04-Root-on-ZFS)
 * [Installing Ubuntu on a ZFS root, with encryption and mirroring](https://saveriomiroddi.github.io/Installing-Ubuntu-on-a-ZFS-root-with-encryption-and-mirroring/)
 
@@ -87,30 +87,32 @@ Run this for UEFI booting:
 ***
 Run this for the boot pool:
 
-zpool create -o ashift=12 -d \
-      -o feature@async_destroy=enabled \
-      -o feature@bookmarks=enabled \
-      -o feature@embedded_data=enabled \
-      -o feature@empty_bpobj=enabled \
-      -o feature@enabled_txg=enabled \
-      -o feature@extensible_dataset=enabled \
-      -o feature@filesystem_limits=enabled \
-      -o feature@hole_birth=enabled \
-      -o feature@large_blocks=enabled \
-      -o feature@lz4_compress=enabled \
-      -o feature@spacemap_histogram=enabled \
-      -o feature@userobj_accounting=enabled \
-      -O acltype=posixacl -O compression=lz4 -O devices=off \
-      -O normalization=formD -O relatime=on -O xattr=sa \
-      -O mountpoint=/ -R /mnt \
-      bpool mirror /dev/disk/by-id/scsi-SATA_disk1-part3 /dev/disk/by-id/scsi-SATA_disk2-part3
+`zpool create -o ashift=12 -d \`
+      `-o feature@async_destroy=enabled \`
+      `-o feature@bookmarks=enabled \`
+      `-o feature@embedded_data=enabled \`
+      `-o feature@empty_bpobj=enabled \`
+      `-o feature@enabled_txg=enabled \`
+      `-o feature@extensible_dataset=enabled \`
+      `-o feature@filesystem_limits=enabled \`
+      `-o feature@hole_birth=enabled \`
+      `-o feature@large_blocks=enabled \`
+      `-o feature@lz4_compress=enabled \`
+      `-o feature@spacemap_histogram=enabled \`
+      `-o feature@userobj_accounting=enabled \`
+      `-O acltype=posixacl -O compression=lz4 -O devices=off \`
+      `-O normalization=formD -O relatime=on -O xattr=sa \`
+      `-O mountpoint=/ -R /mnt \`
+      `bpool mirror /dev/disk/by-id/scsi-SATA_disk1-part3 /dev/disk/by-id/scsi-SATA_disk2-part3`
 
 Create the root pool:
 
-zpool create -o ashift=12 \
-      -O acltype=posixacl -O compression=lz4 \
-      -O dnodesize=auto -O normalization=formD -O relatime=on -O xattr=sa \
-      -O mountpoint=/ -R /mnt \
-      rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part4 /dev/disk/by-id/scsi-SATA_disk1-part4
+`zpool create -o ashift=12 \`
+      `-O acltype=posixacl -O compression=lz4 \`
+      `-O dnodesize=auto -O normalization=formD -O relatime=on -O xattr=sa \`
+      `-O mountpoint=/ -R /mnt \`
+      `rpool mirror /dev/disk/by-id/scsi-SATA_disk1-part4 /dev/disk/by-id/scsi-SATA_disk1-part4`
 
 
+
+`TEST`
